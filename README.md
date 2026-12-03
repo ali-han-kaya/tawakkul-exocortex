@@ -26,7 +26,7 @@ durur; buradaki dosya bir üretim betiğiyle yazılır ve hash ile sabitlenir.
 | Sürüm | `1.4.82` |
 | Satır | 500 |
 | Bayt | 62 315 |
-| Manifest | `MANIFEST.sha256` — 5 dosya |
+| Manifest | `MANIFEST.sha256` — 6 dosya |
 | Kaynak commit | `072fd498a428` — **bu depoda yok** |
 | Sürüm etiketi | `v1.4.82` (bu depo) |
 
@@ -48,7 +48,7 @@ python3 scripts/ayna_dogrula.py
   PASS name         'tawakkul-exocortex' == 'tawakkul-exocortex'
   PASS description  477 karakter (1-1024)
   PASS satir        500 satir (<=500)
-  PASS manifest     5/5 dosya
+  PASS manifest     6/6 dosya
 
 AYNA DOGRULAMA: PASS — 5/5
 ```
@@ -61,12 +61,13 @@ FAIL olur, çıkış kodu `1` olur (ölçüldü, pipe'sız). Pinli bir dosya
 ## Manifest
 
 `MANIFEST.sha256` yayın kümesinin **tamamını** pinler: `LICENSE`,
-`README.md`, `SKILL.md`, `URETIM.json`, `scripts/ayna_dogrula.py`. Kapı
-kapsamı da denetler: kümeden bir dosya eksikse ya da manifestte küme dışı
-bir yol varsa FAIL'dir. Yenilemek için:
+`README.md`, `SKILL.md`, `URETIM.json`, `scripts/ayna_dogrula.py`,
+`scripts/sir_tara.py`. Kapı kapsamı da denetler: kümeden bir dosya eksikse
+ya da manifestte küme dışı bir yol varsa FAIL'dir. Yenilemek için:
 
 ```bash
-shasum -a 256 LICENSE README.md SKILL.md URETIM.json scripts/ayna_dogrula.py > MANIFEST.sha256
+shasum -a 256 LICENSE README.md SKILL.md URETIM.json \
+  scripts/ayna_dogrula.py scripts/sir_tara.py > MANIFEST.sha256
 shasum -a 256 -c MANIFEST.sha256   # tek başına doğrulama
 ```
 
@@ -76,6 +77,28 @@ commit ve etiketle korunur, kapsamını kapı denetler.
 `URETIM.json` her üretimde `uretildi` zaman damgası taşıdığı için ayna
 `ayna_yaz.py` ile yeniden üretildiğinde `MANIFEST.sha256` da yenilenir;
 yenilenmezse kapı `manifest` satırında FAIL verir.
+
+## Sır ve yerel yol taraması
+
+Yayın öncesi tarama tek komuttur:
+
+```bash
+python3 scripts/sir_tara.py            # izlenen tüm dosyalar
+python3 scripts/sir_tara.py --istisna .sir_istisna   # kayıtlı istisnalarla
+```
+
+Sır desenleri (AWS, GitHub, Slack, `sk-`, özel anahtar bloğu, kimlikli DSN,
+Bearer, anahtar ataması) **maskelenerek** raporlanır — tam değer hiçbir
+zaman basılmaz. Ayrıca yerel mutlak yolları (`/Users/<ad>/`, `/home/<ad>/`,
+`C:\Users\<ad>\`) yakalar. Çıkış kodu: `0` temiz, `1` bulgu var, `2` hata.
+
+İstisna dosyası satır biçimi: `<yol>  <KURAL>  <gerekçe>`; istisnalar
+raporlanır ama FAIL sayılmaz, eşleşmeyen istisna uyarı verir.
+
+Bu betik **henüz kapıya bağlı değildir**: `URETIM.json` içindeki
+`kaynak_yol` mutlak yolu bilinen bir bulgudur ve nasıl kapatılacağı
+(göreli yol / kayıtlı istisna) kararı beklemektedir. Karar verilmeden kapıya
+bağlanırsa `ayna_dogrula.py` kırmızıya düşer.
 
 ## Kurulum
 

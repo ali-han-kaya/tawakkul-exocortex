@@ -7,7 +7,8 @@ Kontroller:
   3. `description` 1-1024 karakter
   4. SKILL.md <= 500 satir (spec onerisi)
   5. MANIFEST.sha256 yayin kumesinin TAMAMINI kapsar ve hash'ler tutar
-     (LICENSE, README.md, SKILL.md, URETIM.json, scripts/ayna_dogrula.py)
+     (LICENSE, README.md, SKILL.md, URETIM.json, scripts/ayna_dogrula.py,
+     scripts/sir_tara.py)
 
 Cikis: 0 = gecti · 1 = uyusmazlik
 Bagimsizlik: yalniz python3 standart kitapligi.
@@ -34,6 +35,7 @@ YAYIN_KUMESI = (
     "SKILL.md",
     "URETIM.json",
     "scripts/ayna_dogrula.py",
+    "scripts/sir_tara.py",
 )
 
 
