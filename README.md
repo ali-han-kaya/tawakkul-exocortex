@@ -26,6 +26,7 @@ durur; buradaki dosya bir üretim betiğiyle yazılır ve hash ile sabitlenir.
 | Sürüm | `1.4.82` |
 | Satır | 500 |
 | Bayt | 62 315 |
+| Manifest | `MANIFEST.sha256` — 5 dosya |
 | Kaynak commit | `072fd498a428` — **bu depoda yok** |
 | Sürüm etiketi | `v1.4.82` (bu depo) |
 
@@ -47,12 +48,34 @@ python3 scripts/ayna_dogrula.py
   PASS name         'tawakkul-exocortex' == 'tawakkul-exocortex'
   PASS description  477 karakter (1-1024)
   PASS satir        500 satir (<=500)
+  PASS manifest     5/5 dosya
 
-AYNA DOGRULAMA: PASS — 4/4
+AYNA DOGRULAMA: PASS — 5/5
 ```
 
 Kapı ayrım yapıyor mu: dosyaya bir satır eklendiğinde `sha256` ve `satir`
-FAIL olur, çıkış kodu `1` olur (ölçüldü, pipe'sız).
+FAIL olur, çıkış kodu `1` olur (ölçüldü, pipe'sız). Pinli bir dosya
+(README, LICENSE, URETIM.json, kapı betiğinin kendisi) değiştiğinde ise
+`manifest` satırı o dosyanın adıyla FAIL olur.
+
+## Manifest
+
+`MANIFEST.sha256` yayın kümesinin **tamamını** pinler: `LICENSE`,
+`README.md`, `SKILL.md`, `URETIM.json`, `scripts/ayna_dogrula.py`. Kapı
+kapsamı da denetler: kümeden bir dosya eksikse ya da manifestte küme dışı
+bir yol varsa FAIL'dir. Yenilemek için:
+
+```bash
+shasum -a 256 LICENSE README.md SKILL.md URETIM.json scripts/ayna_dogrula.py > MANIFEST.sha256
+shasum -a 256 -c MANIFEST.sha256   # tek başına doğrulama
+```
+
+`MANIFEST.sha256` kendini pinleyemez (kendi hash'ini içeremez); bütünlüğü
+commit ve etiketle korunur, kapsamını kapı denetler.
+
+`URETIM.json` her üretimde `uretildi` zaman damgası taşıdığı için ayna
+`ayna_yaz.py` ile yeniden üretildiğinde `MANIFEST.sha256` da yenilenir;
+yenilenmezse kapı `manifest` satırında FAIL verir.
 
 ## Kurulum
 
