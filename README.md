@@ -1,5 +1,10 @@
 # tawakkul-exocortex
 
+**English summary.** A research-and-production skill: an 8-stage pipeline
+(`K0`–`K7`) from a few-word spark to evidence-disciplined delivery. Single
+file, no mandatory dependencies: it measures where tools exist and writes
+`NOT_EXECUTED` where they don't.
+
 Araştırma ve üretim skill'i: bir kıvılcımdan (birkaç kelime) kanıt disiplinli
 teslime giden 8 aşamalı hat — `K0` kuşanma · `K1` kapsam · `K2` kanıt · `K3`
 sürü · `K4` konsültasyon · `K5` yazım · `K6` denetim · `K7` teslim.
