@@ -1,7 +1,7 @@
 ---
 name: tawakkul-exocortex
 description: "Ali Han Kaya icin evrensel arastirma + exocortex skill'i. Birkac kelimelik kivilcimdan tam akademik uretim: kapsam, kanitli kaynak, alt ajan surusu, konsultasyon, yazim, bagimsiz denetim, hash'li teslim. Hangi model/harness/saglayici olursa olsun; ATLAS veya lab taninsa da taninmasa da. Kullan: 'sunu arastir', 'makale yaz', 'bunu dogrula', 'kaynak bul', 'kitapcik hazirla', 'kivilcim', research, literature review, fact-check, citation verification, deep research, exocortex."
-license: "Proprietary — Ali Han Kaya. Kisisel calisma sozlesmesi."
+license: "MIT"
 compatibility: "Tek dosya. Zorunlu harici bagimlilik yok; istege bagli araclar (scripts/ altindaki betikler — basi skill_lint.py, ayrica hadis/ayet/http/durum/kapi/bagimsizlik olcumleri; python3, git, ag) yoksa karsiligi el ile yapilir; betik hic yoksa o adim NOT_EXECUTED yazilir (§12). MOD-A (okuma+yazma+kod var): tam olcum. MOD-B (biri eksik — okuma, kod veya yazma): olcumsuz. MOD-C (yazma+kod yok): salt sohbet-ici artefakt. Ag yoksa kaynak DOGRULANAMADI."
 metadata:
   author: "Ali Han Kaya"

@@ -17,14 +17,17 @@ durur; buradaki dosya bir üretim betiğiyle yazılır ve hash ile sabitlenir.
 
 | Alan | Değer |
 |---|---|
-| `sha256` | `b1c8a62feae34ee68fe2571cd1c32d0e7a9c29b95187808ceaf38221aabe7e4a` |
+| `sha256` | `a2533cf6fcb336b1dadc3b71367c65ca647414fe9bc7bf180a41eb2f3384498e` |
 | Sürüm | `1.4.82` |
 | Satır | 500 |
-| Bayt | 62 369 |
-| Kaynak commit | `b413844799bb` |
+| Bayt | 62 315 |
+| Kaynak commit | `072fd498a428` — **bu depoda yok** |
+| Sürüm etiketi | `v1.4.82` (bu depo) |
 
-Kaynak commit bu depoda **yoktur** (geçmiş taşınmaz); kayıt `URETIM.json`
-dosyasındadır.
+Kaynak commit **bu depoda yoktur**: geçmiş taşınmaz, yalnızca `URETIM.json`
+içinde kayıt olarak durur ve `git cat-file` ile bu depoda çözülemez. Bu
+deponun kendi sürüm çıpası `v1.4.82` etiketidir; etiket, bu tablodaki
+`sha256`'yı taşıyan commit'i sabitler.
 
 ## Doğrulama
 
@@ -35,7 +38,7 @@ python3 scripts/ayna_dogrula.py
 Ölçülen çıktı:
 
 ```
-  PASS sha256       b1c8a62feae34ee6 == b1c8a62feae34ee6
+  PASS sha256       a2533cf6fcb336b1 == a2533cf6fcb336b1
   PASS name         'tawakkul-exocortex' == 'tawakkul-exocortex'
   PASS description  477 karakter (1-1024)
   PASS satir        500 satir (<=500)
@@ -50,10 +53,100 @@ FAIL olur, çıkış kodu `1` olur (ölçüldü, pipe'sız).
 
 ```bash
 mkdir -p ~/.claude/skills/tawakkul-exocortex
-cp SKILL.md ~/.claude/skills/tawakkul-exocortex/SKILL.md
+cp SKILL.md LICENSE ~/.claude/skills/tawakkul-exocortex/
 ```
 
 Klasör adı `name` alanına eşit olmalıdır (`tawakkul-exocortex`).
+
+`LICENSE` dosyasını da kopyalayın: MIT'in tek şartı telif ve izin
+bildiriminin kopyalarda korunmasıdır. Yalnız `SKILL.md` kopyalanırsa kopya
+lisanssız kalır ve bildirim düşer.
+
+## Kullanım
+
+Skill'i çağırmak için özel bir komut yok; birkaç kelimelik bir kıvılcım
+yeter. Çağıran örnek cümleler:
+
+```
+"<konu> araştır"             → K1..K7 tam hat
+"<metni> doğrula"            → K2 + K6 (rapor)
+"<konu> hakkında kitapçık"   → K1..K7, kitapçık iskeleti
+"kaynak bul" / "makale yaz"  → kapsam ve çıktı türü ikinci mesajda netleşir
+"devam"                      → son devir dosyasından kaldığı yerden
+```
+
+Eşanlamlılar İngilizce de çalışır: `research`, `fact-check`, `deep research`.
+
+**Çıktı nereye yazılır.** Çalışma kökü senin verdiğin dizindir; yoksa
+kurulur ve dosyalar oraya düşer. Yollar nispidir — mutlak yol ve `..`
+kullanılmaz:
+
+```
+kapsam.md  durum.json  kaynaklar.md  iddialar.json
+taslak/    teslim/     SURUM.md      DERSLER.md   KARARLAR.md
+```
+
+Nihai kopyalar `teslim/` altındadır; manifestteki `DOSYA:` alanı hep orayı
+gösterir.
+
+**Karşılaşacağın davranış.**
+
+- **İlk cevap** tek cümle + tek onaydır: “Sunu anladim: … Baslayayim mi?
+  1) evet 2) hayir”. Onaydan önce iş başlamaz.
+- **Soru bütçesi 3'tür.** Oturum başında ilan edilir: en fazla 3 bilgi
+  sorusu. Onay/silme soruları bu sayının dışındadır. Bütçe bitince ajan
+  veri kaybetmeyen varsayılanı seçer ve soruyu teslimin `ACIK_SORU` alanına
+  yazar; sormak için işi durdurmaz.
+- **Tek mesajda tek soru**, seçenekler `1) … 2) … 3) …` biçiminde.
+- **Her mesaj üç satırla başlar** (ilk cevap ve kaçış cevabı hariç):
+  `Simdi:` ne yapılıyor · `Senden:` tek istek (yoksa “şu an yok”) ·
+  `Sonra:` ne gelecek.
+- **Kaçış kelimeleri** — `bilmiyorum` · `dur` · `mola` · `cok geldi`:
+  ajan tek satır “kaldigin yer: <X>” yazar ve durur; devir dosyası
+  yazılmaz.
+
+## Örnek: kıvılcım → teslim
+
+Girdi tek satırdır:
+
+```
+"vakif geleneğinin modern sivil topluma etkisini araştır"
+```
+
+İlk cevap tek cümle + tek onaydır (§0.7):
+
+```
+Sunu anladim: vakif geleneğinin modern sivil topluma etkisini kanitli
+kaynaklarla arastiracaksin. Baslayayim mi? 1) evet 2) hayir (duzeltmeyi yaz)
+```
+
+Onaydan sonra hat `K0`→`K7` koşar ve çalışma kökü şu dosyaları bırakır:
+
+```
+kapsam.md  durum.json  kaynaklar.md  iddialar.json
+taslak/    teslim/     SURUM.md      DERSLER.md
+```
+
+Teslim serbest metin değil, manifesttir (§8.1). Aşağıdaki blok bir
+**iskelet**tir: değerler koşuya aittir, burada ölçüm iddiası yoktur.
+
+```
+ESER: <teslim/rapor.md> · CIKTI_TURU: <rapor|kitapcik|makale>
+MOD: A · BAGIMSIZLIK: YOK (ayni model)
+DOSYA: teslim/rapor.md · <bayt> · <sha256>
+KAYNAK: kaynaklar.md · <sha256> / ZINCIR: K0→K7 (tekrarlanabilir)
+OLCUM: <komut> → <ham cikti> · exit <n>
+OLCULMEYEN: <kalem · P2 · neden> (yoksa "kalem yok" + gerekce)
+SORU_BUTCESI: ilan=3 · kullanilan=1 · kalan=2 · butce disi=0
+ACIK_SORU: <yok|su> · DENETIM_TIPI: OZ_DENETIM · terminal: KOSULLU
+INJECTION_ATTEMPT=0
+Bitti: <ne yapildi>. Kalan: <yok|su>.
+```
+
+Durum etiketleri sabittir ve gizlenmez: `DOGRULANAMADI` (kaynak
+doğrulanamadı) · `NOT_EXECUTED` (araç yok; adım atlanmadı, etiketlendi) ·
+`OLCULMEYEN` (ölçülemedi) · terminal `KOSULLU` / `ENGEL_VAR` /
+`TAMAMLANDI`. Onay kaydı yoksa `TAMAMLANDI` yazılmaz.
 
 ## Ne yapmaz
 
@@ -75,10 +168,15 @@ Klasör adı `name` alanına eşit olmalıdır (`tawakkul-exocortex`).
 Kopyalayabilir, değiştirebilir, dağıtabilirsiniz; telif ve izin bildirimi
 kopyalarda korunmalıdır. Garanti verilmez.
 
-**Öncelik notu.** `SKILL.md` frontmatter'ındaki `license` alanı
-(`Proprietary — …`) **legacy**dir: dosya üretilmiştir ve
-`scripts/ayna_dogrula.py` hash'iyle sabitlenir, bu yüzden burada
-düzenlenemez. Depo genelinde geçerli olan lisans `LICENSE` dosyasıdır. Alan,
-kaynak lab deposunda düzeltilip ayna yeniden üretildiğinde (`ayna_yaz.py`,
-yeni `sha256`) hizalanacaktır — o zamana kadar çelişki gizlenmez, adresi
-burada gösterilir.
+**Lisans alanları üretilmiştir, elle düzenlenmez.** Lisans etiketi iki yerde
+durur: `SKILL.md` frontmatter'ındaki `license` ve `URETIM.json` içindeki
+`license`. İkisi de `MIT`'dir; `URETIM.json`'daki alan `ayna_yaz.py`
+tarafından frontmatter'dan **kopyalanır**, ayrı bir kaynak değildir. Bu iki
+alan tarihsel olarak `Proprietary — …` (legacy) değerini taşıyordu; kaynak
+lab deposunda düzeltildi (commit `072fd498a428`) ve ayna yeniden üretildi,
+çelişki kalmadı.
+
+Alanlar yine de **bağlayıcı değildir**: elle düzenlenirse `SKILL.md` hash
+kapısını kırar, `URETIM.json` ise üretim kaydıyla (`ayna_sha256`) tutarsız
+düşer. Depo genelinde geçerli olan lisans `LICENSE` dosyasıdır; alanlardan
+biri bir gün yine saparsa **`LICENSE` esastır**.
