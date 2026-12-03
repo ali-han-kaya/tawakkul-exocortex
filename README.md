@@ -71,6 +71,14 @@ Klasör adı `name` alanına eşit olmalıdır (`tawakkul-exocortex`).
 
 ## Lisans
 
-`SKILL.md` frontmatter'ındaki `license` alanı geçerlidir. Bu depoda ayrı bir
-`LICENSE` dosyası yoktur; kaynak görünürlüğü ile yeniden kullanım izni aynı
-şey değildir.
+**MIT** — bkz. [`LICENSE`](LICENSE) · Copyright (c) 2026 Ali Han Kaya.
+Kopyalayabilir, değiştirebilir, dağıtabilirsiniz; telif ve izin bildirimi
+kopyalarda korunmalıdır. Garanti verilmez.
+
+**Öncelik notu.** `SKILL.md` frontmatter'ındaki `license` alanı
+(`Proprietary — …`) **legacy**dir: dosya üretilmiştir ve
+`scripts/ayna_dogrula.py` hash'iyle sabitlenir, bu yüzden burada
+düzenlenemez. Depo genelinde geçerli olan lisans `LICENSE` dosyasıdır. Alan,
+kaynak lab deposunda düzeltilip ayna yeniden üretildiğinde (`ayna_yaz.py`,
+yeni `sha256`) hizalanacaktır — o zamana kadar çelişki gizlenmez, adresi
+burada gösterilir.
