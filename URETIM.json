@@ -1,0 +1,15 @@
+{
+  "_aciklama": "URETILMIS DOSYA — elle duzenlenmez. Kaynak: lab SKILL.md.",
+  "kaynak_yol": "/Users/alikaya/Desktop/MTRX/AI_ARASTIRMA_LABI/SKILL.md",
+  "kaynak_commit": "b413844799bb552859f1612cd9e19f360408728d",
+  "kaynak_sha256": "b1c8a62feae34ee68fe2571cd1c32d0e7a9c29b95187808ceaf38221aabe7e4a",
+  "ayna_sha256": "b1c8a62feae34ee68fe2571cd1c32d0e7a9c29b95187808ceaf38221aabe7e4a",
+  "surum": "1.4.82",
+  "satir": 500,
+  "bayt": 62369,
+  "name": "tawakkul-exocortex",
+  "license": "Proprietary — Ali Han Kaya. Kisisel calisma sozlesmesi.",
+  "uretildi": "2026-12-03T17:29:31+01:00",
+  "arac": "ayna_yaz.py",
+  "spec_sorunlari": []
+}
